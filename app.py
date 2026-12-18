@@ -31,8 +31,8 @@ def get_retriever():
 def render_repayment_visual(scenarios):
     """Balance-over-time chart + summary table for amortization-routed questions."""
     st.markdown("**Repayment plan: remaining balance by month**")
-    st.line_chart(balance_frame(scenarios), x_label="Month", y_label="Remaining balance ($)")
-    st.dataframe(summary_frame(scenarios))
+    st.line_chart(balance_frame(scenarios), x_label="Month", y_label="Balance ($)")
+    st.dataframe(summary_frame(scenarios).style.format("${:,.2f}"))
     st.caption(
         "Deterministic calculator output. Assumes a fixed rate, monthly compounding, level "
         "monthly payments and no fees; your servicer's figures govern."
@@ -108,7 +108,14 @@ if query:
             if calc.error:
                 st.warning(f"Calculator error ({calc.route}): {calc.error}")
             else:
-                st.info(f"Deterministic calculation ({calc.route}): `{calc.expression}` = **{calc.result:g}**")
+                if calc.scenarios:
+                    payments = " · ".join(
+                        f"**${sc['monthly_payment']:,.2f}/mo** over {sc['months']} mo at {sc['annual_rate_pct']:g}%"
+                        for sc in calc.scenarios
+                    )
+                    st.info(f"Deterministic calculation ({calc.route}): {payments}")
+                else:
+                    st.info(f"Deterministic calculation ({calc.route}): `{calc.expression}` = **{calc.result:g}**")
             if calc.scenarios:
                 render_repayment_visual(calc.scenarios)
 

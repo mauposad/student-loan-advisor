@@ -9,6 +9,11 @@
 sources, hands the math to a deterministic calculator, and knows when to stop and refer you to
 a human.**
 
+<p align="center">
+  <img src="docs/repayment-visual.png" alt="Calculator output for $40,000 at 6.5%: balance-by-month chart comparing 10- and 20-year terms, with monthly payment, total paid and total interest" width="820">
+  <br><em>"My balance is $40,000 at 6.5%. Show me 10 years versus 20 years." The numbers come from the calculator, not the LLM.</em>
+</p>
+
 Student-loan rules change often, and mistakes cost borrowers real money. A general chatbot will
 confidently make up a payment figure or a forgiveness rule. This system is built to make that
 hard:

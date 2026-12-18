@@ -7,7 +7,9 @@
 - System prompt identifies the assistant as Student Loan Advisor; citation example uses a
   student-loan chunk ID.
 - CI on GitHub Actions: tests, smoke test and re-grading of a committed run.
-- README rewritten.
+- README rewritten, with a screenshot of the repayment visual (`docs/`).
+- UI: the calculation banner lists every scenario's monthly payment (it showed only the first);
+  summary table shows dollar formatting; y-axis label no longer clipped.
 
 ## v0.4 — 2026-12-05
 
