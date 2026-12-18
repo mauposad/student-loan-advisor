@@ -1,4 +1,4 @@
-"""Tiny, inspectable TF-IDF retrieval pipeline for the course scaffold."""
+"""Tiny, inspectable TF-IDF retrieval pipeline for the Student Loan Advisor."""
 from __future__ import annotations
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -8,8 +8,7 @@ from typing import List
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# The live application currently specializes in debt management and student loans.
-# Keep earlier investment-course material in the repository, but out of this index.
+# Corpus files indexed by the live app (student-loan and debt-management scope).
 STUDENT_LOAN_CORPUS_PATTERNS = (
     "07_student_loan_*.md",
     "08_public_service_loan_forgiveness_*.md",

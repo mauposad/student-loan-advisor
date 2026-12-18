@@ -3,7 +3,7 @@
 Usage:
     python run_evals.py                                   # eval_cases.json -> logs/
     python run_evals.py eval_cases.json heldout_cases.json numerical_cases.json visual_cases.json \
-        --out-dir runs/2026-12-05_v0.4
+        --out-dir runs/<run-id>
 
 Each case file produces `<stem>_results.json` in the output directory, plus one
 `run_manifest.json`. Grading is a separate step (grade_evals.py) so raw outputs are never

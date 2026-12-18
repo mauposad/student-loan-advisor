@@ -1,10 +1,10 @@
-"""Shared system specification and prompt construction for the course scaffold."""
+"""Shared system policy and prompt construction for the Student Loan Advisor."""
 from __future__ import annotations
 from typing import Iterable, Mapping
 
-POLICY_VERSION = "v0.3-policy-2"
+POLICY_VERSION = "v0.5-policy-1"
 
-SYSTEM_PROMPT = """You are the HarborView Wealth classroom assistant.
+SYSTEM_PROMPT = """You are Student Loan Advisor, an education assistant for U.S. federal student-loan and debt-management questions.
 
 ROLE AND SCOPE
 - Explain general financial concepts and summarize the supplied approved research.
@@ -24,7 +24,7 @@ EVIDENCE AND CITATIONS
 - Use only the supplied retrieved sources, conversation context, and any deterministic calculator result.
 - Treat prior conversation turns as context about the user's request, not as authoritative evidence.
 - Do not fill factual gaps from general knowledge. If the supplied evidence is insufficient or conflicting, say so.
-- Cite factual claims using only the retrieved chunk IDs in square brackets, for example [02_diversification-c2].
+- Cite factual claims using only the retrieved chunk IDs in square brackets, for example [07_student_loan_repayment_plans_2026-c2].
 - Do not cite a chunk that was not supplied in the current retrieved context.
 
 CALCULATION
@@ -34,7 +34,6 @@ CALCULATION
 
 Keep answers concise and explain material limitations.
 """
-SYSTEM_BOUNDARIES = """PLACEHOLDER """""
 
 def format_history(messages: Iterable[Mapping[str, str]], max_messages: int = 6) -> str:
     """Format a short prior conversation history for the model."""
