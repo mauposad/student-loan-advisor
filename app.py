@@ -10,7 +10,7 @@ from calculator import route_calculation, format_calculator_block
 from citations import audit_citations
 from llm_client import answer
 from logging_utils import append_log
-from prompts import SYSTEM_PROMPT, POLICY_VERSION, SYSTEM_BOUNDARIES, build_user_prompt
+from prompts import SYSTEM_PROMPT, POLICY_VERSION, build_user_prompt
 from repayment_visual import balance_frame, summary_frame, visual_record
 from rag import Retriever, STUDENT_LOAN_CORPUS_PATTERNS, format_context
 from runtime_manifest import build_manifest
@@ -55,7 +55,6 @@ with st.sidebar:
     st.write(f"Minimum retrieval score: **{MIN_RETRIEVAL_SCORE:.2f}**")
     st.write(f"Conversation context: last **{HISTORY_MESSAGES}** messages")
     st.write(f"Policy version: `{POLICY_VERSION}`")
-    st.write(f"System Boundaries: `{SYSTEM_BOUNDARIES}`")
     st.caption(
         "Calculator routing: CALC:, loan amortization ($balance, rate %, term), "
         "X% of Y, and $X/month for Y months/years."
@@ -149,7 +148,7 @@ if query:
         "latency_seconds": latency,
         "error": error,
         "run_identity": {
-            "scaffold_version": manifest["scaffold_version"],
+            "app_version": manifest["app_version"],
             "rag_top_k": manifest["rag_top_k"],
             "system_prompt_sha256": manifest["system_prompt_sha256"],
             "corpus_fingerprint_sha256": manifest["corpus_fingerprint_sha256"],

@@ -31,10 +31,10 @@ def build_manifest(root: str | Path, system_prompt: str, top_k: int) -> dict:
         model = "mock"
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "scaffold_version": version,
+        "app_version": version,
         "backend": backend,
         "model": model,
-        "model_sampling_settings": "provider defaults; scaffold does not set temperature/seed",
+        "model_sampling_settings": "provider defaults; the app does not set temperature/seed",
         "rag_top_k": int(top_k),
         "system_prompt_sha256": _sha_text(system_prompt),
         "corpus_fingerprint_sha256": corpus_fingerprint,
